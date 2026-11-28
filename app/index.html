@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNIPE LIST — Black Friday 2026 Deal Radar</title>
+<meta name="description" content="149 price-checked Black Friday deals with honest verdicts. Search, filter, snipe.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0b08'/%3E%3Cpath d='M7 21 16 7l9 14-9-4z' fill='%23ffb020'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker"><span class="bolt" aria-hidden="true"></span> BLACK FRIDAY 2026 · PRICE-CHECKED</p>
+    <h1>SNIPE LIST</h1>
+    <p class="tag">Every deal below was pulled from public feeds and priced out by hand — sale price, usual price, and a straight verdict on whether it's actually low. No hype, no paid placements. If it says <strong>TRUE LOW</strong>, we checked.</p>
+    <p class="meta" id="hero-meta"></p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="controls" id="controls" aria-label="Search and filters">
+    <div class="row">
+      <input type="search" id="q" placeholder="Search deals — try “airpods”, “drill”, “coat”…" aria-label="Search deals">
+      <label class="sort-label">Sort
+        <select id="sort" aria-label="Sort deals">
+          <option value="score">Deal score</option>
+          <option value="discount">Discount %</option>
+          <option value="price">Price (low first)</option>
+          <option value="newest">Newest first</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <select id="f-category" aria-label="Filter by category"></select>
+      <select id="f-store" aria-label="Filter by store"></select>
+      <select id="f-verdict" aria-label="Filter by verdict"></select>
+      <label class="pct">Min discount
+        <input type="range" id="f-pct" min="0" max="80" step="5" value="0">
+        <output id="pct-out">any</output>
+      </label>
+      <button type="button" id="reset">Reset</button>
+    </div>
+    <p class="count" id="count"></p>
+  </section>
+  <section id="grid" class="grid" aria-live="polite"></section>
+  <p id="empty" class="empty" hidden>No deals match. Loosen a filter or clear the search.</p>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>SNIPE LIST is an independent price-check page. Deals gathered from public front-page feeds on 28 Nov 2026; each entry shows its source and check time. Prices move fast on Black Friday — the store page is the final word.</p>
+  </div>
+</footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>
