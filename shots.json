@@ -1,5 +1,6 @@
 [
-  { "file": "1-deals.jpg", "path": "#/", "viewport": { "width": 1280, "height": 800 }, "note": "cover: hero, search/filters, top-scored deal cards" },
-  { "file": "2-filtered.jpg", "path": "#/", "viewport": { "width": 1280, "height": 800 }, "note": "verdict TRUE LOW + min discount 50% applied -> 22 of 149 shown" },
-  { "file": "3-deal-phone.jpg", "path": "#/", "viewport": { "width": 390, "height": 844 }, "note": "phone layout, single-column cards" }
+  { "file": "1-deals.jpg", "path": "#/", "viewport": { "width": 1280, "height": 800 }, "note": "cover: hero with live counter, Top picks strip, top-scored deal cards" },
+  { "file": "2-deal-detail.jpg", "path": "#/deal/261131.html", "viewport": { "width": 1280, "height": 800 }, "note": "deal detail: STRONG verdict + why, store comparison (HP vs Lowe's), provenance, Open Deal" },
+  { "file": "3-filtered.jpg", "path": "#/", "viewport": { "width": 1280, "height": 800 }, "note": "filters applied: TRUE LOW verdict + min discount 50%+ -> Showing X of 149" },
+  { "file": "4-deal-phone.jpg", "path": "#/", "viewport": { "width": 390, "height": 844 }, "note": "phone layout: single-column cards" }
 ]

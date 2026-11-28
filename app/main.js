@@ -1,8 +1,10 @@
-// SNIPE LIST — boot: wire filters to state, render the grid.
+// SNIPE LIST — boot: wire filters to state, render the grid, top picks and detail modal.
 import { DEALS, CATEGORIES, STORES, CHECKED_AT } from './data/deals.js';
 import { applyFilters, sortDeals } from './lib/filters.js';
-import { renderGrid } from './lib/render.js';
-import { money, ago, verdictMeta } from './lib/format.js';
+import { renderGrid, renderPicks } from './lib/render.js';
+import { openDetail, closeDetail } from './lib/detail.js';
+import { topPicks } from './lib/compare.js';
+import { ago, verdictMeta } from './lib/format.js';
 
 // Precompute display fields once (kept out of the data module so it stays pure data).
 const now = Date.now();
@@ -16,6 +18,11 @@ const deals = DEALS.map((d) => {
     _ago: ago(d.checked, now),
   };
 });
+function money(n) {
+  return n == null ? '—' : '$' + Number(n).toLocaleString('en-US', {
+    minimumFractionDigits: Number(n) % 1 ? 2 : 0, maximumFractionDigits: 2,
+  });
+}
 
 const state = { q: '', category: '', store: '', verdict: '', minPct: 0, sort: 'score' };
 
@@ -23,6 +30,8 @@ const $ = (id) => document.getElementById(id);
 const grid = $('grid');
 const count = $('count');
 const empty = $('empty');
+const modal = $('modal');
+const picksEl = $('picks');
 
 function fillSelect(sel, items, label) {
   sel.innerHTML = `<option value="">${label}</option>` +
@@ -33,21 +42,44 @@ fillSelect($('f-store'), STORES, 'All stores');
 $('f-verdict').innerHTML = `
   <option value="">All verdicts</option>
   <option value="true_low">🔥 TRUE LOW</option>
-  <option value="strong">STRONG</option>
-  <option value="routine">ROUTINE</option>
-  <option value="weak">WEAK</option>
-  <option value="unverified">UNVERIFIED</option>`;
+  <option value="strong">✅ STRONG</option>
+  <option value="routine">⚠️ ROUTINE</option>
+  <option value="weak">❌ WEAK</option>
+  <option value="unverified">🔍 UNVERIFIED</option>`;
 
+// Hero: bold live counter (main number) + secondary facts.
+$('live-count').textContent = String(DEALS.length);
 $('hero-meta').textContent =
-  `${DEALS.length} deals · priced ${ago(CHECKED_AT, now)} · ${CATEGORIES.length} categories · ${STORES.length} stores`;
+  `${CATEGORIES.length} categories · ${STORES.length} stores · last sweep ${ago(CHECKED_AT, now)}`;
+
+// Top picks strip: 6 best-scoring unique products.
+renderPicks(picksEl, topPicks(deals, 6).map((d) => ({
+  ...d, verdictCls: d._cls, saleTxt: d._saleTxt,
+})), (iso) => ago(iso, now));
 
 function update() {
   const shown = sortDeals(applyFilters(deals, state), state.sort);
-  renderGrid(grid, shown, deals, ago);
+  renderGrid(grid, shown, deals, (iso) => ago(iso, now));
   count.textContent = `Showing ${shown.length} of ${deals.length} deals`;
   empty.hidden = shown.length > 0;
   grid.hidden = shown.length === 0;
 }
+
+// ---- detail modal via hash route #deal/<id> --------------------------------
+function route() {
+  const m = location.hash.match(/^#\/?deal\/(.+)$/);
+  if (m) {
+    const d = deals.find((x) => x.id === decodeURIComponent(m[1]));
+    if (d) { openDetail(modal, d, deals, now); return; }
+  }
+  closeDetail(modal);
+}
+window.addEventListener('hashchange', route);
+
+// Escape closes the modal (and resets the hash back to the list).
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !modal.hidden) location.hash = '#/';
+});
 
 $('q').addEventListener('input', (e) => { state.q = e.target.value; update(); });
 $('sort').addEventListener('change', (e) => { state.sort = e.target.value; update(); });
@@ -68,3 +100,4 @@ $('reset').addEventListener('click', () => {
 });
 
 update();
+route();

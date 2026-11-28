@@ -13,11 +13,15 @@
   <div class="wrap">
     <p class="kicker"><span class="bolt" aria-hidden="true"></span> BLACK FRIDAY 2026 · PRICE-CHECKED</p>
     <h1>SNIPE LIST</h1>
-    <p class="tag">Every deal below was pulled from public feeds and priced out by hand — sale price, usual price, and a straight verdict on whether it's actually low. No hype, no paid placements. If it says <strong>TRUE LOW</strong>, we checked.</p>
+    <p class="hero-line"><span class="live-count"><strong id="live-count">0</strong> deals checked today</span> — every one priced out by hand, with a straight verdict on whether it's actually low. No hype, no paid placements. If it says <strong>TRUE LOW</strong>, we checked.</p>
     <p class="meta" id="hero-meta"></p>
   </div>
 </header>
 <main class="wrap">
+  <section class="picks" aria-label="Top picks">
+    <h2 class="picks-title">⚡ Top picks — highest deal scores today</h2>
+    <div class="picks-row" id="picks"></div>
+  </section>
   <section class="controls" id="controls" aria-label="Search and filters">
     <div class="row">
       <input type="search" id="q" placeholder="Search deals — try “airpods”, “drill”, “coat”…" aria-label="Search deals">
@@ -45,6 +49,7 @@
   <section id="grid" class="grid" aria-live="polite"></section>
   <p id="empty" class="empty" hidden>No deals match. Loosen a filter or clear the search.</p>
 </main>
+<div id="modal" class="modal" hidden></div>
 <footer class="foot">
   <div class="wrap">
     <p>SNIPE LIST is an independent price-check page. Deals gathered from public front-page feeds on 28 Nov 2026; each entry shows its source and check time. Prices move fast on Black Friday — the store page is the final word.</p>
